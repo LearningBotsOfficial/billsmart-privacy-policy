@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bill Smart - Billing, Stock and Ledger for Your Shop</title>
-<meta name="description" content="Bill Smart helps you create invoices, track stock, manage customers and routes, keep a credit ledger and send payment reminders, all in one app.">
+<title>Bill Smart - Billing, Stock, Ledger and Expenses for Your Shop</title>
+<meta name="description" content="Bill Smart helps you create invoices, track stock, manage customers and routes, keep a credit ledger, record expenses and send payment reminders, all in one app.">
 <meta name="theme-color" content="#14532d">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
   --bg:#f6f8f5; --surface:#ffffff; --ink:#10261c; --muted:#506258; --line:#dbe5de;
@@ -27,39 +28,85 @@ a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* hero */
-header{background:var(--hero);color:var(--hero-ink);padding:56px 0 64px}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+header{background:var(--hero);color:var(--hero-ink);padding:56px 0 72px;position:relative;overflow:hidden}
+header::before,header::after{content:"";position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(74,222,128,.22),rgba(74,222,128,0) 70%)}
+header::before{width:520px;height:520px;right:-140px;top:-180px;animation:drift 14s ease-in-out infinite alternate}
+header::after{width:380px;height:380px;left:-120px;bottom:-200px;animation:drift 18s ease-in-out infinite alternate-reverse}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;margin:0 0 28px}
 .brand img{width:40px;height:40px;border-radius:10px;display:block}
 h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
 .lead{margin:18px 0 0;font-size:18px;color:var(--hero-muted);max-width:520px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px);background:var(--brand-dark);color:#fff}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);background:var(--brand-dark);color:#fff;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.btn:active{transform:translateY(0)}
 .btn.ghost{background:transparent;color:var(--hero-ink);border-color:rgba(255,255,255,.35)}
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
 .note{margin:14px 0 0;font-size:14px;color:var(--hero-muted)}
+.pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font-size:13.5px;font-weight:600;color:var(--hero-ink)}
+.pill i{font-style:normal;background:var(--gold);color:#1d1403;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800}
+
+/* hero entrance: one orchestrated sequence on load */
+.js .rise{opacity:0;transform:translateY(22px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 110ms)}
+.js .phone-in{opacity:0;transform:translateY(34px) rotate(2deg);animation:phone .9s cubic-bezier(.2,.7,.2,1) .25s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes phone{to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-40px,30px)}}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-10px)}}
 
 /* app screenshots */
 .shot{background:#eaf6ee;border-radius:28px;padding:14px 14px 0;max-width:340px;margin-left:auto;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.28);overflow:hidden}
 .shot img{display:block;width:100%;height:auto}
+.floaty{animation:float 5s ease-in-out 1.2s infinite alternate}
 .screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.screens figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.screens figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.screens figure:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.1)}
 .screens img{display:block;width:100%;height:auto;background:#eaf6ee}
 .screens figcaption{padding:12px 16px 14px;font-size:14.5px;color:var(--muted)}
 .screens figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
 
 /* sections */
-section{padding:56px 0 0}
+section{padding:60px 0 0}
 h2{margin:0;font-size:clamp(24px,3.4vw,32px);line-height:1.2;letter-spacing:-.01em}
 .sub{margin:10px 0 28px;color:var(--muted);max-width:620px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:0 0 8px;font-size:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.09);border-color:var(--brand)}
+.card h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .card p{margin:0;color:var(--muted);font-size:15px}
 .card ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:14.5px}
 .card li{margin:4px 0}
 .card.key{border-color:var(--brand);background:linear-gradient(var(--brand-soft),var(--surface) 70%)}
+.new{display:inline-block;background:var(--gold);color:#1d1403;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800;letter-spacing:.02em}
+
+/* what's new band */
+.fresh{background:var(--hero);color:var(--hero-ink);border-radius:20px;padding:32px 28px;position:relative;overflow:hidden}
+.fresh::after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.2),rgba(74,222,128,0) 70%);pointer-events:none}
+.fresh h2{color:var(--hero-ink)}
+.fresh .sub{color:var(--hero-muted);margin-bottom:22px}
+.fresh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;position:relative;z-index:1}
+.fresh-item{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:18px;transition:background .25s,transform .25s}
+.fresh-item:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.fresh-item.hot{border-color:var(--gold);background:rgba(240,185,77,.12)}
+.fresh-item h3{margin:0 0 6px;font-size:17px}
+.fresh-item p{margin:0;font-size:14.5px;color:var(--hero-muted)}
+
+/* expenses spotlight */
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px}
+.spot h2{margin-bottom:10px}
+.spot p{margin:0 0 14px;color:var(--muted)}
+.ticks{list-style:none;margin:0;padding:0}
+.ticks li{position:relative;padding-left:30px;margin:10px 0;color:var(--muted);font-size:15.5px}
+.ticks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:var(--brand-soft)}
+.ticks li::after{content:"";position:absolute;left:7px;top:7px;width:5px;height:9px;border:solid var(--brand);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.exp-list{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.exp-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;margin:0 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.exp-row:last-child{margin:0}
+.exp-row b{color:var(--ink)}
+.exp-row span{color:var(--muted);font-size:13.5px;display:block}
+.exp-row em{font-style:normal;font-weight:800;color:var(--red)}
+.exp-total{display:flex;justify-content:space-between;margin-top:12px;padding:12px;border-radius:12px;background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:15px}
 
 /* free plan */
 .plan{background:var(--gold-soft);border:1px solid var(--gold);border-radius:16px;padding:22px 24px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
@@ -76,11 +123,16 @@ footer p{margin:4px 0}
 footer a{color:var(--brand);text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
 
+/* scroll reveal (only hides things when JavaScript is running) */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0) * 70ms)}
+.js .reveal.in{opacity:1;transform:none}
+
 @media (max-width:820px){
   .hero,.spot{grid-template-columns:1fr}
-  .mock{margin:8px auto 0}
-  header{padding:40px 0 48px}
-  .spot{padding:20px}
+  .shot{margin:8px auto 0}
+  header{padding:40px 0 52px}
+  .spot{padding:22px}
+  .fresh{padding:26px 20px}
 }
 @media (max-width:480px){
   .lead{font-size:16px}
@@ -88,7 +140,8 @@ footer a:hover{text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn{transition:none}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .js .rise,.js .phone-in,.js .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -96,31 +149,67 @@ footer a:hover{text-decoration:underline}
 
 <header>
   <div class="wrap">
-    <p class="brand"><img src="images/logo.png" alt="" width="40" height="40">Bill Smart</p>
+    <p class="brand rise" style="--i:0"><img src="images/logo.png" alt="" width="40" height="40">Bill Smart</p>
     <div class="hero">
       <div>
-        <h1>Billing, stock and credit ledger for your shop</h1>
-        <p class="lead">Make invoices in seconds, know what is in stock, and never forget who owes you money. Built for shopkeepers and distributors who sell on route.</p>
-        <div class="cta">
+        <p class="pill rise" style="--i:1"><i>NEW</i> Add and track your business expenses</p>
+        <h1 class="rise" style="--i:2">Billing, stock, ledger and expenses for your shop</h1>
+        <p class="lead rise" style="--i:3">Make invoices in seconds, know what is in stock, record what you spend and never forget who owes you money. Built for shopkeepers and distributors who sell on route.</p>
+        <div class="cta rise" style="--i:4">
           <a class="btn" href="#features">See what you can do</a>
           <a class="btn ghost" href="#screens">See the app</a>
         </div>
-        <p class="note">Made for Indian businesses. Free plan available. Your data is never deleted or locked.</p>
+        <p class="note rise" style="--i:5">Made for Indian businesses. Free plan available. Your data is never deleted or locked.</p>
       </div>
 
-      <div class="shot"><img src="images/phone.png" width="370" height="710" alt="Bill Smart invoice history screen with View, Save PDF and Share buttons"></div>
+      <div class="phone-in"><div class="shot floaty"><img src="images/phone.png" width="370" height="710" alt="Bill Smart invoice history screen with View, Save PDF and Share buttons"></div></div>
     </div>
   </div>
 </header>
 
 <main class="wrap">
 
+  <section id="new">
+    <div class="fresh reveal">
+      <h2>What is new</h2>
+      <p class="sub">The latest update makes Bill Smart better for running the whole business, not only billing.</p>
+      <div class="fresh-grid">
+        <div class="fresh-item hot"><h3>Add expenses</h3><p>Record what you spend and see where your money goes.</p></div>
+        <div class="fresh-item"><h3>Better reports</h3><p>An upgraded reporting system that tracks more of your business.</p></div>
+        <div class="fresh-item"><h3>New login page</h3><p>A cleaner, simpler way to sign in.</p></div>
+        <div class="fresh-item"><h3>Updated terms</h3><p>Clearer <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="expenses">
+    <div class="spot reveal">
+      <div>
+        <span class="new">NEW</span>
+        <h2 style="margin-top:10px">Know where your money goes</h2>
+        <p>Sales are only half the story. Add your shop expenses as they happen, so you can see what you earn and what you spend in one place.</p>
+        <ul class="ticks">
+          <li>Add an expense in a few taps, with the amount and a note</li>
+          <li>Keep rent, salary, transport, electricity and other costs together</li>
+          <li>See your expenses next to your sales in the reports</li>
+          <li>Synced with your account, so your records stay safe</li>
+        </ul>
+      </div>
+      <div class="exp-list" aria-label="Example of the expenses list">
+        <div class="exp-row"><div><b>Shop rent</b><span>Monthly</span></div><em>-&#8377;8,000</em></div>
+        <div class="exp-row"><div><b>Transport</b><span>Delivery van fuel</span></div><em>-&#8377;1,200</em></div>
+        <div class="exp-row"><div><b>Electricity</b><span>Bill payment</span></div><em>-&#8377;950</em></div>
+        <div class="exp-total"><span>Example total</span><span>&#8377;10,150</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="features">
-    <h2>Everything your counter needs</h2>
-    <p class="sub">One app for the whole day: selling, stocking, collecting money and checking how the business is doing.</p>
+    <h2 class="reveal">Everything your counter needs</h2>
+    <p class="sub reveal">One app for the whole day: selling, stocking, collecting money, tracking spending and checking how the business is doing.</p>
 
     <div class="grid">
-      <div class="card">
+      <div class="card reveal" style="--d:0">
         <h3>Invoices and orders</h3>
         <p>Pick a customer, add products and create a professional invoice in a few taps.</p>
         <ul>
@@ -131,7 +220,7 @@ footer a:hover{text-decoration:underline}
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--d:1">
         <h3>Products and categories</h3>
         <p>Add products with buy and sell price, group them by category and search in a tap.</p>
         <ul>
@@ -141,7 +230,7 @@ footer a:hover{text-decoration:underline}
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--d:2">
         <h3>Stock tracking</h3>
         <p>Turn on stock for any product and see what is left, in boxes and loose pieces.</p>
         <ul>
@@ -151,7 +240,7 @@ footer a:hover{text-decoration:underline}
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--d:0">
         <h3>Customers, routes and villages</h3>
         <p>Keep names, phone numbers and areas together, and group customers by delivery route and village.</p>
         <ul>
@@ -162,7 +251,7 @@ footer a:hover{text-decoration:underline}
         </ul>
       </div>
 
-      <div class="card key">
+      <div class="card key reveal" style="--d:1">
         <h3>Customer ledger</h3>
         <p>Track credit without a notebook. See what customers owe you and what they paid.</p>
         <ul>
@@ -173,21 +262,32 @@ footer a:hover{text-decoration:underline}
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--d:2">
+        <h3>Expenses <span class="new">NEW</span></h3>
+        <p>Record your business spending and keep every cost in one list.</p>
+        <ul>
+          <li>Add, edit and delete expenses</li>
+          <li>Keep a note with each expense</li>
+          <li>Included in your backup</li>
+        </ul>
+      </div>
+
+      <div class="card reveal" style="--d:0">
         <h3>Pending payments</h3>
         <p>See all unpaid dues in one list so you know exactly who to follow up with.</p>
       </div>
 
-      <div class="card">
-        <h3>Dashboard and reports</h3>
+      <div class="card reveal" style="--d:1">
+        <h3>Dashboard and reports <span class="new">UPGRADED</span></h3>
         <p>Check sales and profit on the dashboard, then open reports for the full picture.</p>
         <ul>
           <li>Overview, daily, monthly and product views</li>
           <li>Total revenue, profit, orders and average order</li>
+          <li>More of your business tracked in one place</li>
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card reveal" style="--d:2">
         <h3>Business settings</h3>
         <p>Set up your shop once and it appears on your bills.</p>
         <ul>
@@ -200,37 +300,37 @@ footer a:hover{text-decoration:underline}
   </section>
 
   <section id="screens">
-    <h2>See the app</h2>
-    <p class="sub">A look at some of the screens you will use every day.</p>
+    <h2 class="reveal">See the app</h2>
+    <p class="sub reveal">A look at some of the screens you will use every day.</p>
     <div class="screens">
-      <figure><img src="images/customers.png" width="342" height="379" loading="lazy" alt="Customers screen with search and customer cards"><figcaption><b>Customers</b>Search, add and manage your customers.</figcaption></figure>
-      <figure><img src="images/ledger.png" width="337" height="274" loading="lazy" alt="Ledger screen showing You will get and You will give totals"><figcaption><b>Ledger</b>Totals and balances at a glance.</figcaption></figure>
-      <figure><img src="images/reports.png" width="342" height="287" loading="lazy" alt="Reports screen with revenue, profit, orders and average order"><figcaption><b>Reports</b>Revenue, profit and orders.</figcaption></figure>
-      <figure><img src="images/settings.png" width="339" height="381" loading="lazy" alt="Settings screen with business information and language"><figcaption><b>Settings</b>Your business details and language.</figcaption></figure>
+      <figure class="reveal" style="--d:0"><img src="images/customers.png" width="342" height="379" loading="lazy" alt="Customers screen with search and customer cards"><figcaption><b>Customers</b>Search, add and manage your customers.</figcaption></figure>
+      <figure class="reveal" style="--d:1"><img src="images/ledger.png" width="337" height="274" loading="lazy" alt="Ledger screen showing You will get and You will give totals"><figcaption><b>Ledger</b>Totals and balances at a glance.</figcaption></figure>
+      <figure class="reveal" style="--d:2"><img src="images/reports.png" width="342" height="287" loading="lazy" alt="Reports screen with revenue, profit, orders and average order"><figcaption><b>Reports</b>Revenue, profit and orders.</figcaption></figure>
+      <figure class="reveal" style="--d:3"><img src="images/settings.png" width="339" height="381" loading="lazy" alt="Settings screen with business information and language"><figcaption><b>Settings</b>Your business details and language.</figcaption></figure>
     </div>
   </section>
 
   <section>
-    <h2>Made for daily use</h2>
-    <p class="sub">Small details that make the app comfortable on a busy day.</p>
+    <h2 class="reveal">Made for daily use</h2>
+    <p class="sub reveal">Small details that make the app comfortable on a busy day.</p>
     <div class="grid">
-      <div class="card"><h3>Designed for phones</h3><p>Big tap targets and short screens, with a fuller layout on tablets and computers.</p></div>
-      <div class="card"><h3>Light and dark mode</h3><p>The app follows your phone setting, so it is easy on the eyes day and night.</p></div>
-      <div class="card"><h3>Your data stays yours</h3><p>You can delete your account and data any time from the links below.</p></div>
-      <div class="card"><h3>Help and feedback</h3><p>Find answers inside the app, or send us your ideas to make Bill Smart better.</p></div>
+      <div class="card reveal" style="--d:0"><h3>Designed for phones</h3><p>Big tap targets and short screens, with a fuller layout on tablets and computers.</p></div>
+      <div class="card reveal" style="--d:1"><h3>Light and dark mode</h3><p>The app follows your phone setting, so it is easy on the eyes day and night.</p></div>
+      <div class="card reveal" style="--d:2"><h3>Your data stays yours</h3><p>Download a backup any time, or delete your account and data from the links below.</p></div>
+      <div class="card reveal" style="--d:3"><h3>Help and feedback</h3><p>Find answers inside the app, or send us your ideas to make Bill Smart better.</p></div>
     </div>
   </section>
 
   <section>
-    <div class="plan">
+    <div class="plan reveal">
       <p><b>Start free.</b> The free plan has limits on products, customers (50) and ledger customers (20). A friendly card shows how much you have used. Nothing is ever locked or deleted, and you can upgrade for unlimited use, reports and a premium invoice.</p>
     </div>
   </section>
 
   <section>
-    <h2>Important links</h2>
-    <p class="sub">Find Bill Smart's policies and app information below.</p>
-    <nav class="buttons" aria-label="Important links">
+    <h2 class="reveal">Important links</h2>
+    <p class="sub reveal">Find Bill Smart's policies and app information below.</p>
+    <nav class="buttons reveal" aria-label="Important links">
       <a class="btn" href="privacy.html">Privacy Policy</a>
       <a class="btn" href="terms.html">Terms &amp; Conditions</a>
       <a class="btn" href="delete-account.html">Delete Account</a>
@@ -248,5 +348,20 @@ footer a:hover{text-decoration:underline}
   </div>
 </footer>
 
+<script>
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>
