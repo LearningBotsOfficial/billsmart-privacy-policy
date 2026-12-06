@@ -13,13 +13,14 @@ body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-s
 a{color:var(--brand)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:760px;margin:0 auto;padding:0 20px}
-header{background:var(--hero);color:var(--hero-ink);padding:22px 0 56px}
+header{background:var(--hero);color:var(--hero-ink);padding:22px 0 40px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;font-size:15px}
 .top a{color:var(--hero-ink);text-decoration:none;font-weight:700}
 .top a:hover{text-decoration:underline}
 h1{margin:0;font-size:clamp(28px,5vw,38px);line-height:1.2;letter-spacing:-.01em}
 .tag{margin:10px 0 0;color:var(--hero-muted);font-size:16px}
-main{margin-top:28px}
+/* main.wrap is more specific than .wrap, so this margin now really applies */
+main.wrap{margin-top:32px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 h2{margin:30px 0 8px;font-size:18px;line-height:1.3}
 .meta+h2{margin-top:0}
@@ -40,8 +41,7 @@ strong{color:var(--ink)}
 .links a:hover{text-decoration:underline}
 .links a[aria-current=page]{color:var(--muted);pointer-events:none}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 36px}
-@media (max-width:480px){.card{padding:22px 18px}header{padding-bottom:50px}}
-
+@media (max-width:480px){.card{padding:22px 18px}header{padding-bottom:32px}main.wrap{margin-top:24px}}
 </style>
 </head>
 <body>
@@ -58,7 +58,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 36px}
 <h2>About this policy</h2>
 <p>This Privacy Policy explains what information BillSmart collects, why we collect it, who can see it, and what choices you have. BillSmart is run by [YOUR LEGAL NAME OR BUSINESS NAME]. We ask for your consent on the login screen before we collect your information. This policy is written with India's Digital Personal Data Protection Act, 2023 in mind.</p>
 <h2>1. Information we collect</h2>
-<ul><li><strong>Account details:</strong> your name, your email address and, if you use Google sign-in, basic Google profile details.</li><li><strong>Business details you enter:</strong> business name, owner name, address, phone number, GSTIN, invoice settings, and your logo, signature and payment QR code.</li><li><strong>Business records you create:</strong> products and prices, stock, customers (names, phone numbers, addresses), invoices, ledger entries, expenses, reminders and notes.</li><li><strong>Plan and payment records:</strong> your plan, its dates and a payment reference. We do not store your card, UPI or bank login details.</li><li><strong>Device and usage information:</strong> app activity, device type, crash logs and, when ads are shown, your advertising ID.</li><li><strong>Data transfer:</strong> if you use Transfer data, the email address you send to and the data you choose to send.</li></ul>
+<ul><li><strong>Account details:</strong> your name, your email address and, if you use Google sign-in, basic Google profile details.</li><li><strong>Business details you enter:</strong> business name, owner name, address, phone number, GSTIN, invoice settings, and your logo, signature and payment QR code.</li><li><strong>Business records you create:</strong> products and prices, stock, customers (names, phone numbers, addresses), invoices, ledger entries, expenses, reminders and notes.</li><li><strong>Plan and payment records:</strong> your plan, its dates and a payment reference. We do not store your card, UPI or bank login details.</li><li><strong>Device and usage information:</strong> app activity, device type, crash logs and, when ads are shown, your advertising ID.</li><li><strong>Data transfer:</strong> if you use Transfer data, the email address you send to and the data you choose to send.</li><li><strong>Deletion record:</strong> if you delete your account, we keep a short record that says so, with your email address, name, plan and the date.</li></ul>
 <h2>2. Why we use your information</h2>
 <ul><li>To create and protect your account and to keep your data in sync across your devices.</li><li>To provide the App features: invoices, stock, customers, ledger and expenses.</li><li>To show ads on the free plan.</li><li>To fix bugs and improve the App, using analytics and crash logs.</li><li>To convert product names to Hindi when you turn on Hindi bills.</li><li>To manage plans and payments, answer your questions and meet legal duties.</li></ul>
 <p>We use your information only for these purposes.</p>
@@ -72,7 +72,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 36px}
 <h2>6. Where your data is stored and how we protect it</h2>
 <p>Your data is stored with our service providers (Firebase and Supabase). Their servers may be outside India. Data is sent over secure connections, and access is limited by rules that let each user reach only their own data. No system is completely secure. If a data breach affects you, we will tell you and the authorities as the law requires.</p>
 <h2>7. How long we keep your information</h2>
-<ul><li>We keep your data while your account is active.</li><li>How long old invoices stay in the App depends on your plan. Older invoices may be deleted automatically after that period.</li><li>When you delete your account, we delete your business data and files (see <a href="delete-account.html">Delete Account</a>).</li><li>We may keep plan and payment records for as long as accounting, tax or other laws require.</li></ul>
+<ul><li>We keep your data while your account is active.</li><li>How long old invoices stay in the App depends on your plan. Older invoices may be deleted automatically after that period.</li><li>When you delete your account, we delete your business data and files (see <a href="delete-account.html">Delete Account</a>).</li><li>We may keep plan and payment records for as long as accounting, tax or other laws require.</li><li>We keep the short deletion record only as long as we need it to answer questions about your deletion. We remove old records from time to time.</li></ul>
 <h2>8. Your rights</h2>
 <ul><li><strong>Access:</strong> see your data in the App, and use <strong>Settings → Download backup</strong> to get a copy.</li><li><strong>Correction:</strong> edit your details and records in the App.</li><li><strong>Deletion:</strong> use <strong>Settings → Delete my account</strong>, or email us.</li><li><strong>Withdraw consent:</strong> email us, or delete your account.</li><li><strong>Complaints:</strong> write to us at the email below. If we do not resolve it, you may complain to the Data Protection Board of India.</li><li><strong>Nominate someone:</strong> you may name another person to use your rights if you die or cannot act for yourself.</li></ul>
 <h2>9. Your customers' data</h2>
