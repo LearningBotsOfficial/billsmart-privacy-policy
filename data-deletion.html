@@ -22,7 +22,7 @@ h1{margin:0;font-size:clamp(28px,5vw,38px);line-height:1.2;letter-spacing:-.01em
 main{margin-top:-28px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 26px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 h2{margin:30px 0 8px;font-size:18px;line-height:1.3}
-h2:first-child{margin-top:0}
+.meta+h2{margin-top:0}
 p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
 ul{margin:0 0 12px;padding-left:20px;color:var(--muted);font-size:15.5px}
 li{margin:5px 0}
@@ -33,7 +33,7 @@ strong{color:var(--ink)}
 .contact p{margin:0;color:var(--ink);font-size:15px}
 .contact a{font-weight:700}
 .steps{list-style:none;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 12px}
+.steps li{counter-increment:s;display:flex;gap:12px;margin:0 0 12px;color:var(--muted)}
 .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
 .links{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:26px 0 0;font-size:14px}
 .links a{text-decoration:none;font-weight:600}
@@ -41,6 +41,7 @@ strong{color:var(--ink)}
 .links a[aria-current=page]{color:var(--muted);pointer-events:none}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 36px}
 @media (max-width:480px){.card{padding:22px 18px}header{padding-bottom:50px}}
+
 </style>
 </head>
 <body>
@@ -53,26 +54,20 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:22px 0 36px}
 </header>
 <main class="wrap">
   <div class="card">
-<p>BillSmart gives users control over their data and allows them to delete specific data without deleting their account.</p>
-
-<h2>Delete data within the app</h2>
-<ul>
-  <li>Delete products that you have added.</li>
-  <li>Delete customer details.</li>
-  <li>Delete invoices and invoice history.</li>
-</ul>
-
-<h2>Request additional data deletion</h2>
-<p>If you need assistance deleting your data, please contact us using the email below.</p>
-
+<div class="meta"><p><strong>Last updated:</strong> 6 December 2026</p></div>
+<h2>Delete data inside the App</h2>
+<ul><li>Delete products you have added.</li><li>Delete customer details.</li><li>Delete invoices and invoice history.</li></ul>
+<p>You do not need to delete your account to do this.</p>
+<h2>Get a copy first</h2>
+<p>Use <strong>Settings → Download backup</strong> to save your data as a file on your phone.</p>
+<h2>Need more help?</h2>
+<p>If you cannot delete something yourself, email us and tell us what to remove.</p>
 <div class="contact"><p><strong>Email</strong><br><a href="mailto:billsmartapp@gmail.com">billsmartapp@gmail.com</a></p></div>
-
 <h2>Data retention</h2>
-<p>Some invoice and billing data may be retained for a limited period depending on your subscription plan and app settings. Certain data may also be automatically removed according to the retention period applicable to your account.</p>
-
-<h2>Account deletion</h2>
-<p>Deleting products, customers, or invoices does not require deleting your BillSmart account. To delete the whole account, see <a href="delete-account.html">Delete Account</a>.</p>
-</div>
+<p>How long old invoices stay in the App depends on your plan. Older invoices may be deleted automatically after that period. Plan and payment records may be kept as the law requires.</p>
+<h2>Delete the whole account</h2>
+<p>To remove your account and all your data, see <a href="delete-account.html">Delete Account</a>.</p>
+  </div>
   <nav class="links" aria-label="Other pages"><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a><a href="delete-account.html">Delete Account</a><a href="data-deletion.html" aria-current="page">Data Deletion</a></nav>
 </main>
 <footer>&copy; 2026 Bill Smart. All rights reserved.</footer>
