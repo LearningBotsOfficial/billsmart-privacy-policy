@@ -1,476 +1,101 @@
-import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
-import {
-  SUPPORT_EMAIL,
-  hasValidLocalConsent, saveLocalConsent,
-} from '../utils/consent.js';
-import LegalSheet from '../components/LegalSheet.jsx';
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BillSmart – Terms &amp; Conditions</title>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.65;color:#1f2937;max-width:760px;margin:0 auto;padding:24px 18px 60px}
+  h1{font-size:1.7rem;margin-bottom:.2rem} h2{font-size:1.1rem;margin-top:1.8rem}
+  .muted{color:#6b7280;font-size:.9rem} a{color:#4f46e5}
+  .note{background:#fffbeb;border:1px solid #fde68a;padding:10px 14px;border-radius:10px;font-size:.9rem}
+</style>
+</head>
+<body>
+<h1>BillSmart – Terms &amp; Conditions</h1>
+<p class="muted">Version 2026-12 · Last updated: [DATE]</p>
 
-// Maps Firebase auth error codes to clear, user-facing copy.
-function mapAuthError(code) {
-  switch (code) {
-    case 'auth/wrong-password':
-    case 'auth/invalid-credential':
-    case 'auth/invalid-login-credentials':
-      return 'Incorrect email or password.';
-    case 'auth/user-not-found':
-      return 'No account found with that email address.';
-    case 'auth/too-many-requests':
-      return 'Too many attempts. Please wait a moment and try again.';
-    case 'auth/invalid-email':
-      return 'Please enter a valid email address.';
-    case 'auth/weak-password':
-      return 'Password should be at least 6 characters.';
-    case 'auth/user-disabled':
-      return 'This account has been disabled. Contact support for help.';
-    case 'auth/email-already-in-use':
-    case 'auth/account-exists-with-different-credential':
-      return 'An account with this email already exists.';
-    default:
-      return null; // fall back to err.message upstream
-  }
-}
+<p class="note"><b>Before publishing:</b> replace everything in [SQUARE BRACKETS], then have a lawyer read this page.</p>
 
-// Error codes where the real cause could be "this email is actually a
-// Google account" — but as of Firebase's Email Enumeration Protection
-// (on by default since 2023), fetchSignInMethodsForEmail always returns []
-// and sign-in errors are deliberately generic, so we can no longer *detect*
-// this case. Instead we just always offer the Google fallback for these.
-const CREDENTIAL_ERROR_CODES = new Set([
-  'auth/email-already-in-use',
-  'auth/account-exists-with-different-credential',
-]);
+<p>These Terms are an agreement between you and <b>[YOUR LEGAL NAME / BUSINESS NAME]</b>, [CITY], India
+("<b>we</b>", "<b>us</b>"), the owner of the BillSmart app ("<b>BillSmart</b>" or "<b>the App</b>").
+By ticking the box on the login screen and using BillSmart, you accept these Terms and our
+<a href="privacy.html">Privacy Policy</a>.</p>
 
-export default function Login() {
-  const { loginWithGoogle, loginWithEmail, signUpWithEmail, resetPassword, user, loading, actionLoading } = useAuth();
-  const navigate = useNavigate();
+<h2>1. What BillSmart is</h2>
+<p>BillSmart is a billing, invoice, ledger, stock and reporting app for small businesses such as distributors,
+wholesalers and retailers. It is a tool to help you keep your records. It is not accounting, tax or legal advice.</p>
 
-  const [authView, setAuthView] = useState('signin'); // 'signin' | 'signup' | 'reset'
+<h2>2. Who can use it</h2>
+<p>You must be 18 years or older and use BillSmart for your business. You are responsible for your login and for
+everything done through your account. Keep your password safe.</p>
 
-  const [signingIn, setSigningIn] = useState(false);
-  const [error, setError] = useState('');
-  const [infoMsg, setInfoMsg] = useState('');
+<h2>3. Your data</h2>
+<ul>
+<li>The business data you enter (products, customers, invoices, ledger, expenses, settings, logo) belongs to you.</li>
+<li>You give us permission to store and process it only to run the App for you, as explained in the Privacy Policy.</li>
+<li>If you save your customers' names and phone numbers, you are responsible for having the right to do so. For that
+data, you decide why and how it is used, and BillSmart only stores it on your behalf.</li>
+<li>You can download a backup in Settings and delete your account and data at any time (Settings → Delete my account,
+or see <a href="delete-account.html">how to delete your account</a>).</li>
+</ul>
 
-  // Terms + Privacy consent. NOT ticked by default (consent must be a clear,
-  // active choice). It starts ticked only if this phone already saved consent
-  // to the current version of the Terms.
-  const [agreed, setAgreed] = useState(() => hasValidLocalConsent());
-  const [consentError, setConsentError] = useState(false);
-  const consentRef = useRef(null);
+<h2>4. Invoices, GST and records</h2>
+<p>You are fully responsible for the correctness of your invoices, prices, GST rates, GSTIN and any tax or legal
+requirement that applies to your business. Please check with your accountant that invoices made in BillSmart meet the
+rules for your business.</p>
+<p><b>Invoice history limit:</b> to keep the App fast, old invoices are removed from our servers after a limited time that
+depends on your plan (currently Free: 7 days, Trial: 10 days, Monthly: 15 days, 3 Months: 30 days — [CONFIRM THESE NUMBERS
+MATCH THE APP]). Deleted invoices cannot be recovered by us. Indian law may require you to keep sales records for
+several years, so <b>download backups and keep your own copies</b>. We are not responsible for records you did not
+back up.</p>
 
-  // Terms / Privacy shown inside the app: 'terms' | 'privacy' | null
-  const [legal, setLegal] = useState(null);
+<h2>5. Plans, payments and refunds</h2>
+<ul>
+<li>The Free plan has limits (for example on products, customers and history). Paid plans (Trial, Monthly, 3 Months)
+unlock more features for the period you buy.</li>
+<li>Prices, plan length and expiry date are shown on the Subscription screen before you pay. Prices include [TAXES / GST — CONFIRM].</li>
+<li>Plans <b>do not renew automatically</b> [CONFIRM — change if your payments do auto-renew]. When a plan ends, your account returns to the Free plan.</li>
+<li><b>Refund policy:</b> [WRITE YOUR RULE, e.g. "Payments are non-refundable once the plan is activated, except where a payment was taken
+but the plan was not activated, or the law requires a refund. Email [SUPPORT_EMAIL] within [7] days."]</li>
+</ul>
 
-  // Shown whenever a credential error happens — we can no longer reliably
-  // tell if it's a wrong password or a Google-linked account (see note
-  // above), so we just always surface the Google fallback alongside the
-  // generic error instead of guessing.
-  const [showGoogleFallback, setShowGoogleFallback] = useState(false);
+<h2>6. Acceptable use</h2>
+<p>Do not use BillSmart for anything illegal, to issue false or fake invoices, to harm or spy on others, to attack or overload
+our systems, to copy or resell the App, or to share one paid account among many unrelated businesses.</p>
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [name, setName] = useState('');
+<h2>7. Offline use and syncing</h2>
+<p>BillSmart can work offline and uploads your changes when the internet returns. Keep the app installed and signed in until
+your changes sync. Data on a phone that is lost, reset or cleared before syncing may be lost.</p>
 
-  const [debugLog, setDebugLog] = useState([]);
+<h2>8. Third-party services</h2>
+<p>BillSmart uses services such as Google / Firebase (login), Supabase (data storage), Google Play (app delivery and updates),
+and [ADVERTISING PROVIDER, e.g. Google AdMob — if you show ads] and [HINDI NAME-CONVERSION SERVICE — if used]. They have their own terms and
+privacy policies. We are not responsible for their outages or actions.</p>
 
-  useEffect(() => {
-    const logIt = (label, detail) => {
-      setDebugLog(prev => [...prev.slice(-4), `${new Date().toLocaleTimeString()} — ${label}: ${detail}`]);
-    };
-    const onError = (event) => logIt('window.onerror', event.message || String(event.error));
-    const onRejection = (event) => logIt('unhandledrejection', event.reason?.message || String(event.reason));
-    window.addEventListener('error', onError);
-    window.addEventListener('unhandledrejection', onRejection);
-    return () => {
-      window.removeEventListener('error', onError);
-      window.removeEventListener('unhandledrejection', onRejection);
-    };
-  }, []);
+<h2>9. Availability and changes</h2>
+<p>We work to keep BillSmart available and accurate but do not promise it will be error-free or always online. We may change,
+add or remove features, and may update these Terms. If a change needs your fresh consent, we will ask you again in the App.</p>
 
-  useEffect(() => {
-    if (user) navigate('/', { replace: true });
-  }, [user, navigate]);
+<h2>10. Limitation of liability</h2>
+<p>To the fullest extent allowed by law, BillSmart is provided "as is". We are not liable for indirect or business losses
+(such as lost profit, lost data you did not back up, or tax penalties) arising from use of the App. Our total liability for any
+claim is limited to the amount you paid us in the 3 months before the claim. Nothing here limits rights you have under Indian
+consumer law that cannot be excluded.</p>
 
-  const clearMessages = () => {
-    setError('');
-    setInfoMsg('');
-    setShowGoogleFallback(false);
-  };
+<h2>11. Suspension and ending</h2>
+<p>You may stop using BillSmart and delete your account at any time. We may suspend or close an account that seriously breaks these
+Terms. Sections that by their nature should continue (for example limits of liability and payment records) continue after ending.</p>
 
-  const switchView = (nextView) => {
-    setAuthView(nextView);
-    clearMessages();
-  };
+<h2>12. Governing law</h2>
+<p>These Terms follow the laws of India. Courts at <b>[CITY, STATE]</b> have jurisdiction, subject to any rights you have as a consumer
+to approach other forums.</p>
 
-  // Returns true if the person may continue. Otherwise highlights the checkbox.
-  const requireConsent = () => {
-    if (agreed) return true;
-    setConsentError(true);
-    consentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    return false;
-  };
+<h2>13. Contact and complaints (Grievance Officer)</h2>
+<p>Name: <b>[NAME]</b><br>
+Email: <b>[SUPPORT_EMAIL]</b><br>
+Address: <b>[ADDRESS]</b><br>
+We aim to acknowledge complaints within [48 hours] and resolve them within [30 days].</p>
 
-  const onToggleConsent = (checked) => {
-    setAgreed(checked);
-    if (checked) setConsentError(false);
-  };
-
-  const handleGoogleLogin = async () => {
-    if (!requireConsent()) return;
-    setSigningIn(true);
-    setError('');
-    setShowGoogleFallback(false);
-    try {
-      saveLocalConsent();            // remember what was accepted, and when
-      await loginWithGoogle();
-    } catch (err) {
-      console.error('Google Sign-In error:', err);
-      const code = err.code || 'unknown';
-      const detail = err.message || '';
-      setError(`Google sign-in failed [${code}]: ${detail || 'Please try again.'}`);
-    } finally {
-      setSigningIn(false);
-    }
-  };
-
-  const handleEmailSubmit = async (e) => {
-    e.preventDefault();
-    clearMessages();
-    // Password reset only sends an email, so it does not need the tick
-    if (authView !== 'reset' && !requireConsent()) return;
-    setSigningIn(true);
-    try {
-      if (authView === 'signin') {
-        saveLocalConsent();
-        await loginWithEmail(email, password);
-      } else if (authView === 'signup') {
-        saveLocalConsent();
-        await signUpWithEmail(email, password, name);
-      } else if (authView === 'reset') {
-        await resetPassword(email);
-        setInfoMsg('Password reset email sent. Check your inbox.');
-      }
-    } catch (err) {
-      const code = err.code || '';
-      const friendly = mapAuthError(code);
-      setError(friendly || err.message || 'Something went wrong. Please try again.');
-
-      // We can't detect a Google-account conflict anymore (Firebase's Email
-      // Enumeration Protection makes fetchSignInMethodsForEmail return []
-      // regardless), so for any credential-shaped error we just show the
-      // Google button as a fallback instead of a broken "conflict" popup.
-      if (CREDENTIAL_ERROR_CODES.has(code)) {
-        setShowGoogleFallback(true);
-      }
-    } finally {
-      setSigningIn(false);
-    }
-  };
-
-  const linkCls = 'underline underline-offset-2 font-medium text-[var(--text-primary)] inline p-0 bg-transparent';
-
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--bg-base)] px-4 py-6">
-      <div className="w-full max-w-sm animate-slide-up">
-
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div
-            className="mx-auto mb-5 w-24 h-24 rounded-3xl overflow-hidden shadow-float"
-            style={{ background: '#fafafa' }}
-          >
-            <img
-              src="/logo.png"
-              alt="BillSmart"
-              className="w-full h-full object-cover"
-            />
-          </div>
-          <h1 className="text-2xl font-bold font-display text-[var(--text-primary)]">BillSmart</h1>
-          <p className="text-sm text-[var(--text-muted)] mt-1">Distributor Billing &amp; Management</p>
-        </div>
-
-        {/* Card */}
-        <div className="card p-6 shadow-float">
-          <h2 className="text-lg font-semibold text-[var(--text-primary)] mb-1">
-            {authView === 'signup' ? 'Create your account' : authView === 'reset' ? 'Reset password' : 'Welcome back'}
-          </h2>
-          <p className="text-sm text-[var(--text-muted)] mb-5">
-            {authView === 'signup'
-              ? 'Sign up to get started'
-              : authView === 'reset'
-              ? "We'll email you a reset link"
-              : 'Sign in to access your dashboard'}
-          </p>
-
-          {error && (
-            <div className="mb-3 p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800">
-              <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
-            </div>
-          )}
-
-          {/* Google fallback — shown alongside the error, not instead of it,
-              since we can't tell whether this really is a Google account. */}
-          {showGoogleFallback && (
-            <div className="mb-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
-              <p className="text-xs text-amber-700 dark:text-amber-400">
-                This email is already registered. If you originally signed up with Google, use the "Continue with Google" button below instead.
-              </p>
-            </div>
-          )}
-
-          {infoMsg && (
-            <div className="mb-4 p-3 rounded-xl bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800">
-              <p className="text-xs text-green-700 dark:text-green-400">{infoMsg}</p>
-            </div>
-          )}
-
-          {/* ── Terms & Privacy consent (not pre-ticked) ───────────────── */}
-          {authView !== 'reset' && (
-            <div
-              ref={consentRef}
-              className={`mb-4 p-3 rounded-xl border transition-colors ${
-                consentError
-                  ? 'border-red-400 bg-red-50 dark:bg-red-950/30'
-                  : 'border-[var(--border)] bg-[var(--bg-base)]'
-              }`}
-            >
-              <label className="flex items-start gap-3 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={agreed}
-                  onChange={e => onToggleConsent(e.target.checked)}
-                  className="mt-0.5 w-5 h-5 shrink-0 accent-[var(--brand,#6366f1)]"
-                  aria-describedby="consent-help"
-                />
-                <span id="consent-help" className="text-xs leading-relaxed text-[var(--text-secondary)]">
-                  I agree to the{' '}
-                  <button
-                    type="button"
-                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal('terms'); }}
-                    className={linkCls}
-                  >
-                    Terms &amp; Conditions
-                  </button>{' '}
-                  and the{' '}
-                  <button
-                    type="button"
-                    onClick={(e) => { e.preventDefault(); e.stopPropagation(); setLegal('privacy'); }}
-                    className={linkCls}
-                  >
-                    Privacy Policy
-                  </button>
-                  . I understand that BillSmart stores my business data (products, customers, invoices, ledger)
-                  to run the app, and I am 18 years or older.
-                </span>
-              </label>
-              {consentError && (
-                <p className="text-[11px] text-red-600 dark:text-red-400 mt-2 ml-8">
-                  Please tick this box to continue.
-                </p>
-              )}
-            </div>
-          )}
-
-          {/* Google button */}
-          <button
-            onClick={handleGoogleLogin}
-            disabled={signingIn || loading}
-            className="w-full flex items-center justify-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed mb-4"
-            style={{
-              background: '#ffffff',
-              border: '1.5px solid #dadce0',
-              color: '#3c4043',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.08)',
-              opacity: agreed ? 1 : 0.7,
-            }}
-            onMouseEnter={e => {
-              if (!signingIn && !loading) e.currentTarget.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.08)';
-            }}
-          >
-            {signingIn ? (
-              <>
-                <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-                <span style={{ color: '#3c4043' }}>Signing in…</span>
-              </>
-            ) : (
-              <>
-                <GoogleIcon />
-                <span style={{ color: '#3c4043', fontFamily: 'Roboto, sans-serif', fontWeight: 500 }}>
-                  Continue with Google
-                </span>
-              </>
-            )}
-          </button>
-
-          {/* Divider */}
-          <div className="flex items-center gap-3 my-4">
-            <div className="flex-1 h-px bg-[var(--border)]" />
-            <span className="text-xs text-[var(--text-muted)]">or</span>
-            <div className="flex-1 h-px bg-[var(--border)]" />
-          </div>
-
-          {/* Email/password form */}
-          <form onSubmit={handleEmailSubmit} className="space-y-3">
-            {authView === 'signup' && (
-              <input
-                type="text"
-                placeholder="Full name"
-                value={name}
-                onChange={e => setName(e.target.value)}
-                className="w-full rounded-xl px-4 py-3 text-sm border border-[var(--border)] bg-[var(--bg-base)] text-[var(--text-primary)] outline-none focus:border-[var(--text-primary)] transition-colors"
-              />
-            )}
-
-            <input
-              type="email"
-              placeholder="Email address"
-              value={email}
-              onChange={e => { setEmail(e.target.value); if (showGoogleFallback) setShowGoogleFallback(false); }}
-              required
-              className="w-full rounded-xl px-4 py-3 text-sm border border-[var(--border)] bg-[var(--bg-base)] text-[var(--text-primary)] outline-none focus:border-[var(--text-primary)] transition-colors"
-            />
-
-            {authView !== 'reset' && (
-              <input
-                type="password"
-                placeholder="Password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-                minLength={6}
-                className="w-full rounded-xl px-4 py-3 text-sm border border-[var(--border)] bg-[var(--bg-base)] text-[var(--text-primary)] outline-none focus:border-[var(--text-primary)] transition-colors"
-              />
-            )}
-
-            {authView === 'signin' && (
-              <div className="text-right">
-                <button
-                  type="button"
-                  onClick={() => switchView('reset')}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-                >
-                  Forgot password?
-                </button>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={signingIn || loading}
-              className="w-full rounded-xl px-4 py-3 text-sm font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed bg-[var(--text-primary)] text-[var(--bg-base)]"
-              style={{ opacity: authView === 'reset' || agreed ? 1 : 0.7 }}
-            >
-              {signingIn
-                ? 'Please wait…'
-                : authView === 'signup'
-                ? 'Create account'
-                : authView === 'reset'
-                ? 'Send reset link'
-                : 'Sign in'}
-            </button>
-
-            <div className="text-center pt-1">
-              {authView === 'signin' && (
-                <button
-                  type="button"
-                  onClick={() => switchView('signup')}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-                >
-                  Don't have an account? <span className="font-medium">Sign up</span>
-                </button>
-              )}
-              {authView === 'signup' && (
-                <button
-                  type="button"
-                  onClick={() => switchView('signin')}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-                >
-                  Already have an account? <span className="font-medium">Sign in</span>
-                </button>
-              )}
-              {authView === 'reset' && (
-                <button
-                  type="button"
-                  onClick={() => switchView('signin')}
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-                >
-                  Back to sign in
-                </button>
-              )}
-            </div>
-          </form>
-
-          {/* Trust badges */}
-          <div className="flex justify-center gap-6 mt-5 pt-5 border-t border-[var(--border)]">
-            <div className="flex items-center gap-1.5">
-              <ShieldIcon />
-              <span className="text-xs text-[var(--text-muted)]">Encrypted</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <LockIcon />
-              <span className="text-xs text-[var(--text-muted)]">Private</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <CheckIcon />
-              <span className="text-xs text-[var(--text-muted)]">Secure</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Grievance contact (required by Indian data-protection rules) */}
-        <p className="text-center text-xs text-[var(--text-muted)] mt-6 leading-relaxed">
-          Questions about your data or a complaint?{' '}
-          <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-2 hover:text-[var(--text-primary)] transition-colors">
-            {SUPPORT_EMAIL}
-          </a>
-        </p>
-
-      </div>
-
-      {/* Terms / Privacy open here, inside the app, with a Back button */}
-      <LegalSheet page={legal} onClose={() => setLegal(null)} onNavigate={setLegal} />
-    </div>
-  );
-}
-
-function GoogleIcon({ small }) {
-  const size = small ? 16 : 20;
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <path fill="#FFC107" d="M43.6 20H24v8h11.3C33.6 33.1 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.5 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 19.6-8 19.6-20 0-1.3-.1-2.7-.4-4z"/>
-      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34.1 6.5 29.3 4 24 4c-7.7 0-14.3 4.4-17.7 10.7z"/>
-      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-1.8 13.6-4.7l-6.3-5.2C29.4 35.6 26.8 36 24 36c-5.2 0-9.6-2.9-11.3-7.1l-6.6 4.9C9.8 39.7 16.4 44 24 44z"/>
-      <path fill="#1976D2" d="M43.6 20H24v8h11.3c-.9 2.4-2.5 4.4-4.6 5.8l6.3 5.2C40.8 35.7 44 30.3 44 24c0-1.3-.1-2.7-.4-4z"/>
-    </svg>
-  );
-}
-
-function ShieldIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}>
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-    </svg>
-  );
-}
-
-function LockIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}>
-      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5 }}>
-      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-      <polyline points="22 4 12 14.01 9 11.01"/>
-    </svg>
-  );
-}
+</body>
+</html>
